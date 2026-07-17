@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roots &amp; Leaf — Indoor Plant Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1e17;
+    --bg-alt:#16281f;
+    --card:#1c3126;
+    --card-hover:#22392c;
+    --ink:#f4efe4;
+    --ink-dim:#a9bba7;
+    --accent:#e8b84b;
+    --accent-dim:#c79a3a;
+    --clay:#c97b5b;
+    --line:rgba(244,239,228,0.12);
+    --shadow: 0 20px 40px -20px rgba(0,0,0,0.6);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3, .display{
+    font-family:'Fraunces', Georgia, 'Iowan Old Style', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  .mono{ font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+  a{ color:inherit; }
+  img,svg{ display:block; max-width:100%; }
+  button{ font-family:inherit; cursor:pointer; }
+  ::selection{ background:var(--accent); color:var(--bg); }
+
+  /* ---------- layout shells ---------- */
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+
+  header{
+    position:sticky; top:0; z-index:40;
+    background:rgba(15,30,23,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+  }
+  .logo{ display:flex; align-items:center; gap:10px; font-size:1.2rem; }
+  .logo .mark{ color:var(--accent); }
+  .nav-links{ display:flex; gap:32px; font-size:0.92rem; color:var(--ink-dim); }
+  .nav-links a{ text-decoration:none; transition:color .2s; }
+  .nav-links a:hover{ color:var(--ink); }
+
+  .cart-btn{
+    position:relative;
+    display:flex; align-items:center; gap:10px;
+    background:var(--card);
+    border:1px solid var(--line);
+    color:var(--ink);
+    padding:9px 16px 9px 12px;
+    border-radius:999px;
+    font-size:0.88rem;
+    transition:background .2s, border-color .2s;
+  }
+  .cart-btn:hover{ background:var(--card-hover); border-color:rgba(232,184,75,0.4); }
+  .cart-badge{
+    background:var(--accent); color:#1a1406;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem; font-weight:600;
+    min-width:18px; height:18px; padding:0 5px;
+    border-radius:999px;
+    display:flex; align-items:center; justify-content:center;
+    position:absolute; top:-4px; right:-4px;
+  }
+  .grow-icon .leaf{ transition:opacity .35s ease, transform .35s ease; transform-origin:2px 20px; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:96px 32px 80px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 0%, rgba(232,184,75,0.10), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 20%, rgba(201,123,91,0.08), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;
+    position:relative;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    color:var(--accent); font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{ content:""; width:16px; height:1px; background:var(--accent); }
+  .hero h1{
+    font-size:clamp(2.4rem, 4.6vw, 3.6rem);
+    line-height:1.06; margin:0 0 20px;
+  }
+  .hero h1 em{ font-style:italic; color:var(--accent); }
+  .hero p{
+    color:var(--ink-dim); font-size:1.05rem; max-width:46ch; line-height:1.6; margin:0 0 32px;
+  }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 24px; border-radius:8px;
+    font-size:0.92rem; font-weight:500;
+    border:1px solid transparent;
+    transition:transform .15s ease, background .2s, border-color .2s;
+    text-decoration:none;
+  }
+  .btn:active{ transform:scale(0.97); }
+  .btn-primary{ background:var(--accent); color:#1a1406; }
+  .btn-primary:hover{ background:#f0c563; }
+  .btn-ghost{ background:transparent; border-color:var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--ink-dim); }
+
+  .hero-art{ position:relative; display:flex; justify-content:center; align-items:center; }
+  .hero-stats{
+    display:flex; gap:28px; margin-top:44px; padding-top:28px; border-top:1px solid var(--line);
+  }
+  .hero-stats div{ font-family:'JetBrains Mono', monospace; }
+  .hero-stats .num{ font-size:1.3rem; color:var(--accent); display:block; }
+  .hero-stats .lbl{ font-size:0.74rem; color:var(--ink-dim); text-transform:uppercase; letter-spacing:0.08em; }
+
+  /* ---------- shop ---------- */
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin:0 0 32px; flex-wrap:wrap; gap:12px;
+  }
+  .section-head h2{ font-size:1.9rem; margin:0; }
+  .section-head p{ color:var(--ink-dim); font-size:0.92rem; margin:0; }
+
+  .shop{ padding:40px 32px 90px; }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(250px,1fr));
+    gap:22px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{ transform:translateY(-4px); border-color:rgba(232,184,75,0.35); box-shadow:var(--shadow); }
+  .card-art{
+    aspect-ratio:1/0.85;
+    display:flex; align-items:center; justify-content:center;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(244,239,228,0.06), transparent 55%),
+      var(--bg-alt);
+    position:relative;
+  }
+  .card-art svg{ width:62%; }
+  .tag{
+    position:absolute; top:12px; left:12px;
+    font-size:0.66rem; text-transform:uppercase; letter-spacing:0.08em;
+    background:rgba(15,30,23,0.75); border:1px solid var(--line);
+    color:var(--ink-dim); padding:4px 8px; border-radius:999px;
+  }
+  .card-body{ padding:18px 18px 20px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .card-body h3{ font-size:1.08rem; margin:0; }
+  .latin{ font-style:italic; color:var(--ink-dim); font-size:0.78rem; margin-top:-8px; }
+  .desc{ color:var(--ink-dim); font-size:0.86rem; line-height:1.5; flex:1; }
+  .card-foot{ display:flex; align-items:center; justify-content:space-between; margin-top:4px; }
+  .price{ font-family:'JetBrains Mono', monospace; color:var(--accent); font-size:1.02rem; }
+  .price .was{ color:var(--ink-dim); text-decoration:line-through; font-size:0.78rem; margin-right:6px; }
+  .add-btn{
+    background:transparent; border:1px solid var(--accent-dim); color:var(--accent);
+    padding:8px 14px; border-radius:7px; font-size:0.82rem; font-weight:500;
+    transition:background .2s, color .2s;
+  }
+  .add-btn:hover{ background:var(--accent); color:#1a1406; }
+  .add-btn.added{ background:var(--accent); color:#1a1406; }
+
+  /* ---------- cart drawer ---------- */
+  #overlay{
+    position:fixed; inset:0; background:rgba(6,12,9,0.55);
+    opacity:0; pointer-events:none; transition:opacity .3s ease; z-index:50;
+  }
+  #overlay.open{ opacity:1; pointer-events:auto; }
+
+  #drawer{
+    position:fixed; top:0; right:0; height:100%; width:min(420px, 92vw);
+    background:var(--bg-alt); border-left:1px solid var(--line);
+    z-index:51; display:flex; flex-direction:column;
+    transform:translateX(100%); transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  #drawer.open{ transform:translateX(0); }
+  .drawer-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 24px; border-bottom:1px solid var(--line);
+  }
+  .drawer-head h3{ margin:0; font-size:1.25rem; }
+  .close-btn{
+    background:none; border:none; color:var(--ink-dim); font-size:1.3rem; line-height:1;
+    padding:4px 8px; border-radius:6px;
+  }
+  .close-btn:hover{ color:var(--ink); background:var(--card); }
+
+  .cart-items{ flex:1; overflow-y:auto; padding:12px 24px; }
+  .cart-empty{ color:var(--ink-dim); text-align:center; padding:60px 10px; font-size:0.92rem; }
+  .cart-empty svg{ width:64px; margin:0 auto 16px; opacity:0.5; }
+
+  .cart-row{
+    display:grid; grid-template-columns:52px 1fr auto; gap:14px;
+    padding:16px 0; border-bottom:1px solid var(--line);
+    align-items:center;
+  }
+  .cart-row .thumb{
+    width:52px; height:52px; border-radius:9px; background:var(--card);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .cart-row .thumb svg{ width:60%; }
+  .cart-row .info h4{ margin:0 0 4px; font-size:0.92rem; font-weight:500; }
+  .qty-row{ display:flex; align-items:center; gap:10px; }
+  .qty-btn{
+    width:22px; height:22px; border-radius:6px; border:1px solid var(--line);
+    background:var(--card); color:var(--ink); font-size:0.85rem;
+    display:flex; align-items:center; justify-content:center; line-height:1;
+  }
+  .qty-btn:hover{ border-color:var(--accent-dim); }
+  .qty-val{ font-family:'JetBrains Mono', monospace; font-size:0.85rem; min-width:16px; text-align:center; }
+  .cart-row .line-total{ font-family:'JetBrains Mono', monospace; color:var(--accent); font-size:0.9rem; text-align:right; }
+  .remove-btn{
+    background:none; border:none; color:var(--ink-dim); font-size:0.72rem;
+    text-decoration:underline; padding:0; margin-top:6px;
+  }
+  .remove-btn:hover{ color:var(--clay); }
+
+  .drawer-foot{ border-top:1px solid var(--line); padding:20px 24px 26px; }
+  .sum-row{ display:flex; justify-content:space-between; font-size:0.88rem; color:var(--ink-dim); margin-bottom:8px; }
+  .sum-row.total{ color:var(--ink); font-size:1.05rem; font-weight:500; margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
+  .sum-row .val{ font-family:'JetBrains Mono', monospace; }
+  .checkout-btn{
+    width:100%; margin-top:16px; padding:14px; border:none; border-radius:8px;
+    background:var(--accent); color:#1a1406; font-size:0.95rem; font-weight:600;
+  }
+  .checkout-btn:hover{ background:#f0c563; }
+  .checkout-btn:disabled{ background:var(--card); color:var(--ink-dim); cursor:not-allowed; }
+
+  /* ---------- toast ---------- */
+  #toast{
+    position:fixed; left:50%; bottom:28px; transform:translate(-50%, 20px);
+    background:var(--card); border:1px solid var(--accent-dim); color:var(--ink);
+    padding:12px 20px; border-radius:999px; font-size:0.85rem;
+    display:flex; align-items:center; gap:8px;
+    opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;
+    z-index:60;
+  }
+  #toast.show{ opacity:1; transform:translate(-50%, 0); }
+  #toast .dot{ width:7px; height:7px; border-radius:50%; background:var(--accent); }
+
+  /* ---------- checkout modal ---------- */
+  #modal-overlay{
+    position:fixed; inset:0; background:rgba(6,12,9,0.72);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity .3s ease; z-index:70; padding:20px;
+  }
+  #modal-overlay.open{ opacity:1; pointer-events:auto; }
+  .modal{
+    background:var(--bg-alt); border:1px solid var(--line); border-radius:16px;
+    max-width:420px; width:100%; padding:36px 32px; text-align:center;
+    transform:scale(0.94); transition:transform .3s ease;
+  }
+  #modal-overlay.open .modal{ transform:scale(1); }
+  .modal .check{ width:56px; margin:0 auto 18px; }
+  .modal h3{ margin:0 0 10px; font-size:1.4rem; }
+  .modal p{ color:var(--ink-dim); font-size:0.9rem; line-height:1.6; margin:0 0 6px; }
+  .modal .order-id{ color:var(--accent); font-family:'JetBrains Mono', monospace; }
+  .modal .btn{ margin-top:22px; }
+
+  footer{
+    border-top:1px solid var(--line); padding:36px 32px; text-align:center;
+    color:var(--ink-dim); font-size:0.82rem;
+  }
+  footer .mark{ color:var(--accent); }
+
+  @media (max-width: 860px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .hero-art{ order:-1; }
+    .nav-links{ display:none; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+  }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo display"><span class="mark">✿</span> Roots &amp; Leaf</div>
+    <nav class="nav-links">
+      <a href="#shop">Shop</a>
+      <a href="#about">Care Notes</a>
+      <a href="#footer">Contact</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+      <svg class="grow-icon" width="20" height="22" viewBox="0 0 20 22" fill="none">
+        <path d="M10 21V9" stroke="#a9bba7" stroke-width="1.4" stroke-linecap="round"/>
+        <path id="leaf1" class="leaf" d="M10 17c-3 0-5-2-5-5 3 0 5 2 5 5z" fill="#e8b84b" style="opacity:0"/>
+        <path id="leaf2" class="leaf" d="M10 17c3 0 5-2 5-5-3 0-5 2-5 5z" fill="#e8b84b" style="opacity:0"/>
+        <path id="leaf3" class="leaf" d="M10 12c-2.6 0-4.4-1.8-4.4-4.4 2.6 0 4.4 1.8 4.4 4.4z" fill="#e8b84b" style="opacity:0"/>
+        <path id="leaf4" class="leaf" d="M10 12c2.6 0 4.4-1.8 4.4-4.4-2.6 0-4.4 1.8-4.4 4.4z" fill="#e8b84b" style="opacity:0"/>
+        <path id="leaf5" class="leaf" d="M10 8c0-2.8 1.6-4.8 1.6-4.8S8 3.6 8 7c0 .7.3 1.4.7 1.9L10 8z" fill="#e8b84b" style="opacity:0"/>
+      </svg>
+      <span>Cart</span>
+      <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Small-batch nursery, since 2018</div>
+      <h1>Bring a little <em>green</em> into every room you walk past.</h1>
+      <p>Hand-potted, hardy, and shipped with a care card written by the person who grew it. Everything here has survived at least one neglectful houseplant parent — probably ours.</p>
+      <div class="hero-ctas">
+        <a href="#shop" class="btn btn-primary">Browse the shop</a>
+        <a href="#about" class="btn btn-ghost">Read the care notes</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="num">8</span><span class="lbl">Varieties</span></div>
+        <div><span class="num">2–4d</span><span class="lbl">Ships in</span></div>
+        <div><span class="num">30d</span><span class="lbl">Grow guarantee</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg width="300" height="340" viewBox="0 0 300 340" fill="none">
+        <ellipse cx="150" cy="320" rx="90" ry="10" fill="#000" opacity="0.25"/>
+        <path d="M100 250 L120 320 L180 320 L200 250 Z" fill="#22392c" stroke="#e8b84b" stroke-width="1.5"/>
+        <rect x="95" y="238" width="110" height="16" rx="4" fill="#2a4433"/>
+        <g id="heroPlant" transform="translate(150,238)">
+          <path d="M0 0 C -4 -60 -30 -80 -55 -95 C -30 -70 -18 -40 -6 -10 Z" fill="#7fa06a"/>
+          <path d="M0 0 C 4 -70 34 -95 62 -112 C 34 -80 20 -45 6 -8 Z" fill="#8fb178"/>
+          <path d="M0 0 C -2 -90 -10 -120 -22 -145 C -6 -115 4 -70 4 -8 Z" fill="#a4c48c"/>
+          <path d="M0 0 C 2 -85 18 -110 36 -132 C 18 -100 10 -60 2 -8 Z" fill="#6f9459"/>
+          <path d="M0 0 C -6 -40 -26 -55 -44 -64 C -24 -46 -12 -26 -3 -6 Z" fill="#c8d6b9"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The Collection</h2>
+      <p>Prices in USD · free local pickup, flat‑rate shipping everywhere else</p>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<section id="about" class="wrap" style="padding-bottom:80px;">
+  <div class="section-head">
+    <h2>Care Notes</h2>
+    <p>The short version, for the busy and the forgetful</p>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));">
+    <div class="card" style="padding:22px;"><h3 style="margin:0 0 8px;font-size:1rem;">Light</h3><p class="desc">Bright, indirect light suits almost everything here — a spot near a window, not in the direct beam.</p></div>
+    <div class="card" style="padding:22px;"><h3 style="margin:0 0 8px;font-size:1rem;">Water</h3><p class="desc">Let the top inch of soil dry before watering again. Overwatering is the most common way to lose a plant.</p></div>
+    <div class="card" style="padding:22px;"><h3 style="margin:0 0 8px;font-size:1rem;">Patience</h3><p class="desc">New growth slows in winter. That's normal, not a sign anything is wrong.</p></div>
+  </div>
+</section>
+
+<div id="overlay"></div>
+
+<aside id="drawer" aria-label="Shopping cart">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button class="close-btn" id="closeDrawer" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="sum-row"><span>Subtotal</span><span class="val" id="sumSubtotal">$0.00</span></div>
+    <div class="sum-row"><span>Shipping</span><span class="val" id="sumShipping">$0.00</span></div>
+    <div class="sum-row"><span>Tax (est.)</span><span class="val" id="sumTax">$0.00</span></div>
+    <div class="sum-row total"><span>Total</span><span class="val" id="sumTotal">$0.00</span></div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Checkout</button>
+  </div>
+</aside>
+
+<div id="toast"><span class="dot"></span><span id="toastMsg">Added to cart</span></div>
+
+<div id="modal-overlay">
+  <div class="modal">
+    <svg class="check" viewBox="0 0 56 56" fill="none">
+      <circle cx="28" cy="28" r="27" stroke="#e8b84b" stroke-width="2"/>
+      <path d="M17 29l7 7 15-16" stroke="#e8b84b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h3>Order placed</h3>
+    <p>Thanks for shopping with us. Your reference number is</p>
+    <p class="order-id" id="orderId">RL-000000</p>
+    <p>A confirmation would normally land in your inbox here.</p>
+    <button class="btn btn-primary" id="modalClose">Back to shopping</button>
+  </div>
+</div>
+
+<footer id="footer">
+  <div><span class="mark">✿</span> Roots &amp; Leaf — a demo storefront built with HTML, CSS &amp; JavaScript only.</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- state (now backed by the Java server) ---------- */
+  let PRODUCTS = [];      // fetched from GET /api/products
+  let latestCart = null;  // last cart payload from the server
+
+  /* ---------- helpers ---------- */
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+  const money = (n) => "$" + n.toFixed(2);
+  const byId = (id) => PRODUCTS.find(p => p.id === id);
+
+  async function api(path, options){
+    const res = await fetch(path, Object.assign({ credentials: "same-origin" }, options));
+    if(!res.ok){
+      let msg = "Request failed";
+      try { const body = await res.json(); msg = body.error || msg; } catch(e){}
+      throw new Error(msg);
+    }
+    return res.json();
+  }
+  function form(data){
+    return new URLSearchParams(data).toString();
+  }
+
+  function plantSVG(hue, flip){
+    return `
+    <svg viewBox="0 0 120 120" style="filter:hue-rotate(${hue}deg) ${flip ? 'scaleX(-1)' : ''}">
+      <ellipse cx="60" cy="104" rx="34" ry="6" fill="#000" opacity="0.2"/>
+      <path d="M38 78 L46 106 L74 106 L82 78 Z" fill="#2a4433" stroke="#e8b84b" stroke-width="1.2"/>
+      <rect x="35" y="70" width="50" height="10" rx="3" fill="#345040"/>
+      <g transform="translate(60,70)">
+        <path d="M0 0 C -3 -26 -14 -36 -25 -42 C -13 -31 -8 -18 -2 -4 Z" fill="#7fa06a"/>
+        <path d="M0 0 C 2 -30 15 -42 27 -49 C 15 -35 9 -20 3 -4 Z" fill="#8fb178"/>
+        <path d="M0 0 C -1 -38 -4 -50 -9 -60 C -2 -48 1 -30 1 -4 Z" fill="#a4c48c"/>
+        <path d="M0 0 C 1 -34 7 -44 14 -52 C 7 -40 4 -24 1 -3 Z" fill="#6f9459"/>
+      </g>
+    </svg>`;
+  }
+
+  /* ---------- render products ---------- */
+  function renderProducts(){
+    const grid = $("#productGrid");
+    grid.innerHTML = PRODUCTS.map(p => `
+      <article class="card">
+        <div class="card-art">
+          <span class="tag">${p.tag}</span>
+          ${plantSVG(p.hue, p.flip)}
+        </div>
+        <div class="card-body">
+          <h3>${p.name}</h3>
+          <div class="latin">${p.latin}</div>
+          <p class="desc">${p.desc}</p>
+          <div class="card-foot">
+            <span class="price">${p.was ? `<span class="was">${money(p.was)}</span>` : ""}${money(p.price)}</span>
+            <button class="add-btn" data-id="${p.id}">Add to cart</button>
+          </div>
+        </div>
+      </article>
+    `).join("");
+
+    grid.querySelectorAll(".add-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        await addToCart(btn.dataset.id);
+        btn.classList.add("added");
+        btn.textContent = "Added ✓";
+        setTimeout(() => { btn.classList.remove("added"); btn.textContent = "Add to cart"; }, 900);
+      });
+    });
+  }
+
+  /* ---------- cart logic (talks to the Java backend) ---------- */
+  async function addToCart(id){
+    latestCart = await api("/api/cart/add", { method: "POST", headers: {"Content-Type":"application/x-www-form-urlencoded"}, body: form({ id }) });
+    renderAll();
+    showToast(`${byId(id).name} added to cart`);
+  }
+  async function changeQty(id, delta){
+    const current = latestCart.items.find(i => i.id === id);
+    const newQty = (current ? current.qty : 0) + delta;
+    latestCart = await api("/api/cart/update", { method: "POST", headers: {"Content-Type":"application/x-www-form-urlencoded"}, body: form({ id, qty: newQty }) });
+    renderAll();
+  }
+  async function removeItem(id){
+    latestCart = await api("/api/cart/remove", { method: "POST", headers: {"Content-Type":"application/x-www-form-urlencoded"}, body: form({ id }) });
+    renderAll();
+  }
+  async function refreshCart(){
+    latestCart = await api("/api/cart", { method: "GET" });
+    renderAll();
+  }
+
+  function renderAll(){
+    renderCart();
+    renderBadgeAndIcon();
+  }
+
+  function renderCart(){
+    const wrap = $("#cartItems");
+    const items = (latestCart && latestCart.items) || [];
+    if(items.length === 0){
+      wrap.innerHTML = `
+        <div class="cart-empty">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M32 58c-14 0-20-10-20-24 0-3 4-3 4 0 0 12 5 20 16 20s16-8 16-20c0-3 4-3 4 0 0 14-6 24-20 24z" stroke="#a9bba7" stroke-width="2"/><path d="M32 34V10M32 10c-2-4-8-6-12-4 2 4 6 6 12 4zm0 0c2-4 8-6 12-4-2 4-6 6-12 4z" stroke="#a9bba7" stroke-width="2" stroke-linecap="round"/></svg>
+          Your cart is empty. Go find something green.
+        </div>`;
+    } else {
+      wrap.innerHTML = items.map(item => `
+        <div class="cart-row" data-id="${item.id}">
+          <div class="thumb">${plantSVG(item.hue, item.flip)}</div>
+          <div class="info">
+            <h4>${item.name}</h4>
+            <div class="qty-row">
+              <button class="qty-btn" data-action="dec" aria-label="Decrease quantity">–</button>
+              <span class="qty-val">${item.qty}</span>
+              <button class="qty-btn" data-action="inc" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="remove-btn" data-action="remove">Remove</button>
+          </div>
+          <div class="line-total">${money(item.lineTotal)}</div>
+        </div>`
+      ).join("");
+
+      wrap.querySelectorAll(".cart-row").forEach(row => {
+        const id = row.dataset.id;
+        row.querySelector('[data-action="inc"]').addEventListener("click", () => changeQty(id, 1));
+        row.querySelector('[data-action="dec"]').addEventListener("click", () => changeQty(id, -1));
+        row.querySelector('[data-action="remove"]').addEventListener("click", () => removeItem(id));
+      });
+    }
+
+    const totals = latestCart || { subtotal:0, shipping:0, tax:0, total:0 };
+    $("#sumSubtotal").textContent = money(totals.subtotal);
+    $("#sumShipping").textContent = money(totals.shipping);
+    $("#sumTax").textContent = money(totals.tax);
+    $("#sumTotal").textContent = money(totals.total);
+    $("#checkoutBtn").disabled = items.length === 0;
+  }
+
+  function renderBadgeAndIcon(){
+    const items = (latestCart && latestCart.items) || [];
+    const count = items.reduce((a, i) => a + i.qty, 0);
+    const badge = $("#cartBadge");
+    if(count > 0){
+      badge.style.display = "flex";
+      badge.textContent = count > 99 ? "99+" : count;
+    } else {
+      badge.style.display = "none";
+    }
+    const leafCount = Math.min(count, 5);
+    for(let i = 1; i <= 5; i++){
+      const leaf = document.getElementById("leaf" + i);
+      leaf.style.opacity = i <= leafCount ? "1" : "0";
+      leaf.style.transform = i <= leafCount ? "scale(1)" : "scale(0.4)";
+    }
+  }
+
+  /* ---------- toast ---------- */
+  let toastTimer = null;
+  function showToast(msg){
+    const toast = $("#toast");
+    $("#toastMsg").textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+  }
+
+  /* ---------- drawer ---------- */
+  function openDrawer(){
+    $("#drawer").classList.add("open");
+    $("#overlay").classList.add("open");
+  }
+  function closeDrawer(){
+    $("#drawer").classList.remove("open");
+    $("#overlay").classList.remove("open");
+  }
+
+  $("#cartBtn").addEventListener("click", openDrawer);
+  $("#closeDrawer").addEventListener("click", closeDrawer);
+  $("#overlay").addEventListener("click", closeDrawer);
+
+  /* ---------- checkout ---------- */
+  $("#checkoutBtn").addEventListener("click", async () => {
+    const items = (latestCart && latestCart.items) || [];
+    if(items.length === 0) return;
+    try {
+      const result = await api("/api/checkout", { method: "POST" });
+      $("#orderId").textContent = result.orderId;
+      $("#modal-overlay").classList.add("open");
+      await refreshCart();
+      closeDrawer();
+    } catch(err){
+      showToast(err.message || "Checkout failed");
+    }
+  });
+  $("#modalClose").addEventListener("click", () => {
+    $("#modal-overlay").classList.remove("open");
+  });
+  $("#modal-overlay").addEventListener("click", (e) => {
+    if(e.target.id === "modal-overlay") $("#modal-overlay").classList.remove("open");
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if(e.key === "Escape"){
+      closeDrawer();
+      $("#modal-overlay").classList.remove("open");
+    }
+  });
+
+  /* ---------- init: load products + cart from the Java server ---------- */
+  async function init(){
+    if(location.protocol === "file:"){
+      $("#productGrid").innerHTML = `<p style="color:#e8b84b">This page was opened directly as a file, so it can't reach the shop's data.<br>Run <code>run.bat</code> (Windows) or <code>./run.sh</code> (macOS/Linux) in the project folder, then open <code>http://localhost:8000</code> in your browser instead.</p>`;
+      return;
+    }
+    try {
+      PRODUCTS = await api("/api/products", { method: "GET" });
+      renderProducts();
+      await refreshCart();
+    } catch(err){
+      $("#productGrid").innerHTML = `<p style="color:#e8b84b">Couldn't reach the server. Make sure you started it with run.sh / run.bat (see README) and that you're viewing this page at http://localhost:8000 — then reload this page.</p>`;
+      console.error(err);
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>
